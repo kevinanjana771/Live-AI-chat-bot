@@ -28,7 +28,7 @@ def chat():
     user_message = data.get("message", "")
 
     if not user_message:
-        return jsonify({"reply": "Please send a message!"})
+        return jsonify({"reply": "Please send a message!"}), 400
 
     try:
         response = client.chat.completions.create(
@@ -44,7 +44,7 @@ def chat():
         return jsonify({"reply": bot_reply})
 
     except Exception as e:
-        return jsonify({"reply": f"Error: {str(e)}"})
+        return jsonify({"reply": f"Error: {str(e)}"}), 500
 
 
 # Run server

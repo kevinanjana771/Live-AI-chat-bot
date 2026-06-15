@@ -45,7 +45,11 @@ function appendMessage(role, text) {
   label.textContent = role === "user" ? "You" : "AI";
 
   const body = document.createElement("span");
-  body.textContent = text;
+  if (role === "bot") {
+    body.innerHTML = escapeHTML(text);
+  } else {
+    body.textContent = text;
+  }
 
   bubble.appendChild(label);
   bubble.appendChild(body);
@@ -102,7 +106,11 @@ async function sendMessage() {
     });
     const data = await res.json();
     hideTyping();
-    appendMessage("bot", data.reply);
+    if (!res.ok) {
+      appendMessage("bot", data.reply || "Something went wrong. Please try again.");
+    } else {
+      appendMessage("bot", data.reply);
+    }
   } catch (err) {
     hideTyping();
     appendMessage("bot", "Error connecting to server. Make sure the backend is running.");
